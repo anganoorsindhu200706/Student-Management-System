@@ -1,0 +1,401 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <main id="login-screen" class="login-screen">
+    <section class="login-card">
+      <div class="brand-mark">SM</div>
+      <p class="eyebrow">Student Management</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Choose a dashboard to continue.</p>
+
+      <form id="login-form">
+        <label for="role">Login as</label>
+        <select id="role">
+          <option value="admin">Administrator</option>
+          <option value="student">Student</option>
+        </select>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email"
+               value="admin@school.com" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               value="admin" required>
+
+        <button class="primary-button" type="submit">
+          Sign in
+        </button>
+      </form>
+
+      <p class="login-hint">
+        Demo: <b>admin@school.com</b> / <b>admin</b>
+      </p>
+    </section>
+  </main>
+
+  <!-- APPLICATION -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-brand">
+        <span>SM</span> Student MS
+      </div>
+
+      <!-- ADMIN NAVIGATION -->
+      <nav id="admin-nav">
+        <button class="nav-item active"
+                data-view="dashboard">Dashboard</button>
+
+        <button class="nav-item"
+                data-view="students">Students</button>
+
+        <button class="nav-item"
+                data-view="courses">Courses</button>
+
+        <button class="nav-item"
+                data-view="clubs">Clubs</button>
+      </nav>
+
+      <!-- STUDENT NAVIGATION -->
+      <nav id="student-nav" class="hidden">
+
+        <button class="nav-item active"
+                data-view="student-dashboard">
+          My Dashboard
+        </button>
+
+        <button class="nav-item"
+                data-view="student-courses">
+          Available Courses
+        </button>
+
+        <button class="nav-item"
+                data-view="student-profile">
+          My Profile
+        </button>
+
+      </nav>
+
+      <button id="logout-button"
+              class="logout-button"
+              type="button">
+        Sign out
+      </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <section class="content">
+
+      <header class="topbar">
+        <div>
+          <p id="role-label" class="eyebrow">
+            Administration
+          </p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+
+        <div class="avatar">A</div>
+      </header>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="dashboard-view" class="view">
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span>Students</span>
+            <strong id="student-count">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Courses</span>
+            <strong id="course-count">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Active Clubs</span>
+            <strong id="club-count">0</strong>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="students-view" class="view hidden">
+
+        <div class="toolbar">
+
+          <input id="student-search"
+                 type="search"
+                 placeholder="Search students">
+
+          <button id="add-student-button"
+                  class="primary-button"
+                  type="button">
+            Add student
+          </button>
+
+        </div>
+
+        <div id="student-list" class="table-card"></div>
+
+      </section>
+
+      <!-- COURSES -->
+      <section id="courses-view" class="view hidden">
+
+        <div class="toolbar">
+
+          <input id="course-search"
+                 type="search"
+                 placeholder="Search courses">
+
+          <button id="add-course-button"
+                  class="primary-button"
+                  type="button">
+            Add course
+          </button>
+
+        </div>
+
+        <div id="course-list" class="card-grid"></div>
+
+      </section>
+
+      <!-- ADMIN CLUBS -->
+      <section id="clubs-view" class="view hidden">
+
+        <div class="toolbar">
+
+          <input
+            id="club-name"
+            type="text"
+            placeholder="New club name"
+          >
+
+          <button
+            id="add-club-button"
+            class="primary-button"
+            type="button"
+          >
+            Create Club
+          </button>
+
+        </div>
+
+        <div id="club-list" class="card-grid"></div>
+
+      </section>
+
+      <!-- STUDENT DASHBOARD -->
+      <section id="student-dashboard-view"
+               class="view hidden">
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span>Enrolled Courses</span>
+            <strong id="student-course-count">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Available Courses</span>
+            <strong id="available-course-count">0</strong>
+          </article>
+
+        </div>
+
+        <h2 class="section-title">
+          My enrolled courses
+        </h2>
+
+        <div id="student-enrollments"
+             class="card-grid"></div>
+
+        <h2 class="section-title">
+          Available Clubs
+        </h2>
+
+        <p class="muted">
+          Explore different clubs and join your favourite club.
+        </p>
+
+        <div id="student-club-list"
+             class="card-grid">
+
+          <p class="empty">Loading clubs...</p>
+
+        </div>
+
+      </section>
+
+      <!-- STUDENT AVAILABLE COURSES -->
+      <section id="student-courses-view"
+               class="view hidden">
+
+        <h2 class="section-title">
+          Available Courses
+        </h2>
+
+        <div id="student-course-list"
+             class="card-grid"></div>
+
+      </section>
+
+      <!-- STUDENT PROFILE -->
+      <section id="student-profile-view"
+               class="view hidden">
+
+        <div class="profile-card">
+
+          <h2>My Profile</h2>
+
+          <p id="profile-email"></p>
+
+          <form id="profile-form">
+
+            <label>
+              Name
+              <input id="profile-name" required>
+            </label>
+
+            <label>
+              Address
+              <input id="profile-address" required>
+            </label>
+
+            <label>
+              Phone number
+              <input id="profile-phone"
+                     type="tel"
+                     maxlength="20"
+                     required>
+            </label>
+
+            <button class="primary-button"
+                    type="submit">
+              Save profile
+            </button>
+
+          </form>
+
+        </div>
+
+      </section>
+
+    </section>
+  </div>
+
+  <!-- ADD STUDENT DIALOG -->
+  <dialog id="student-dialog">
+
+    <form id="student-form">
+
+      <h2>Add student</h2>
+
+      <label>
+        Name
+        <input name="name" required>
+      </label>
+
+      <label>
+        Email
+        <input name="email"
+               type="email"
+               required>
+      </label>
+
+      <label>
+        Address
+        <input name="address">
+      </label>
+
+      <label>
+        Phone number
+        <input name="phone"
+               type="tel"
+               maxlength="20">
+      </label>
+
+      <div class="dialog-actions">
+
+        <button type="button"
+                class="secondary-button"
+                data-close="student-dialog">
+          Cancel
+        </button>
+
+        <button class="primary-button"
+                type="submit">
+          Save
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- ADD COURSE DIALOG -->
+  <dialog id="course-dialog">
+
+    <form id="course-form">
+
+      <h2>Add course</h2>
+
+      <label>
+        Title
+        <input name="title" required>
+      </label>
+
+      <label>
+        Fee
+        <input name="fee"
+               type="number"
+               min="0"
+               step="0.01"
+               required>
+      </label>
+
+      <div class="dialog-actions">
+
+        <button type="button"
+                class="secondary-button"
+                data-close="course-dialog">
+          Cancel
+        </button>
+
+        <button class="primary-button"
+                type="submit">
+          Save
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- JAVASCRIPT -->
+  <script src="/app.js"></script>
+
+</body>
+</html>

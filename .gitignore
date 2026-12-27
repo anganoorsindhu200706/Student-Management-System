@@ -1,0 +1,6 @@
+target/
+.vscode/
+*.log
+.env
+application-local.properties
+src/main/resources/application.properties
