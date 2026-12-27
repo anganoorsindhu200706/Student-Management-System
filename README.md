@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Student Management System - Advanced JPA Practice Project
 
 A small REST API for practising JPA relationships, DTO mapping, pagination and sorting.
@@ -120,3 +121,7 @@ Why Enrollment is an entity: a student can enrol in many courses and a course ca
 - `spring.jpa.open-in-view=false` is enabled. Service methods use transactions and map entities to DTOs while the persistence context is active.
 - The pagination endpoint uses an allowlist for sortable fields and validates the page size.
 - The many-to-many association is not cascaded to Student because students are shared entities. Deleting a student removes the join-table association first.
+=======
+# Student-Management-System
+A Student Management System using Spring Boot, MySQL and JavaScript
+>>>>>>> 857ecbf80983950dc6b1438240aef160cac62867
